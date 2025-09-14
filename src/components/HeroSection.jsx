@@ -1,47 +1,43 @@
-export default function HeroSection() {
+'use client';
+import React from 'react';
+import { motion } from 'framer-motion';
+
+// The component now accepts an onClick prop
+const HeroSection = () => {
   return (
-    <section className="bg-white">
-      <div className="mx-auto max-w-7xl px-6 py-12 sm:py-16 lg:py-20">
-        <div className="grid gap-8 items-center md:grid-cols-2">
-          
-          {/* Text */}
-          <div className="space-y-6">
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
-              Your Headline Here
-            </h1>
-            <p className="text-lg sm:text-xl text-gray-600">
-              A short subheading or description goes here.
-            </p>
-            <div className="flex gap-3">
-              <a
-                href="#"
-                className="inline-flex items-center rounded-lg px-6 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-medium shadow hover:scale-[1.01] transition-transform"
-              >
-                Get Started
-              </a>
-              <a
-                href="#"
-                className="inline-flex items-center rounded-lg px-4 py-2 border border-gray-200 text-gray-700 hover:bg-gray-50"
-              >
-                Learn More
-              </a>
-            </div>
-          </div>
-
-          {/* Image */}
-          <div>
-            <div className="w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-lg bg-gray-100">
-              <img
-                src="/images/placeholder.jpg" 
-                alt="Preview"
-                className="w-full h-full object-cover"
-                loading="lazy"
-              />
-            </div>
-          </div>
-
-        </div>
+    <section className="relative h-screen bg-cover bg-center text-white flex flex-col justify-center items-center text-center cursor-pointer" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1605648437349-38313a3b04b9?q=80&w=2070&auto-format&fit=crop')" }}>
+      <div className="absolute inset-0 bg-black/60" />
+      <div className="relative z-10 px-4">
+        <motion.h1 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="font-serif text-5xl md:text-7xl lg:text-8xl leading-tight"
+        >
+          Natural Wonders & Adventure
+        </motion.h1>
+        <motion.p 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.4 }}
+          className="text-lg md:text-xl max-w-3xl mx-auto mt-6 text-gray-200"
+        >
+          From the living root bridges of Meghalaya to the snow-capped peaks of Arunachal Pradesh. Discover waterfalls, wildlife sanctuaries, and mountain peaks that offer unparalleled natural beauty.
+        </motion.p>
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.6 }}
+        >
+          <button 
+            className="mt-8 bg-yellow-500 text-black font-semibold px-8 py-3 rounded-md hover:bg-yellow-400 transition-colors"
+          >
+            Explore Destinations
+          </button>
+        </motion.div>
       </div>
     </section>
   );
-}
+};
+
+export default HeroSection;
